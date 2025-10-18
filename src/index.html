@@ -1,0 +1,731 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+  <link rel="icon" href="/src/logo-green.png">
+  <link rel="stylesheet" href="./dist/output.css" />
+  <title>Doktorzz — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<html>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+  <!-- Navbar -->
+<header class="bg-white shadow fixed w-full z-50" x-data="{ open: false, about: false, products: false, services: false }">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center">
+        <img src="/src/logo-green.png" class="h-8 w-auto" alt="Doktorzz Logo">
+      </a>
+
+      <!-- Hamburger button -->
+      <button @click="open = !open" class="md:hidden text-gray-700 focus:outline-none">
+        <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg x-show="open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex space-x-6 text-gray-700 font-medium items-center">
+        <div class="relative group">
+          <button class="hover:text-teal-600">About Us</button>
+          <div
+            class="absolute hidden group-hover:block bg-white shadow-lg rounded-lg mt-2 py-2 w-40 text-sm border">
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">Our Story</a>
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">Our Team</a>
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">Careers</a>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button class="hover:text-teal-600">Products</button>
+          <div
+            class="absolute hidden group-hover:block bg-white shadow-lg rounded-lg mt-2 py-2 w-40 text-sm border">
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">App</a>
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">Plans</a>
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">API</a>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button class="hover:text-teal-600">Services</button>
+          <div
+            class="absolute hidden group-hover:block bg-white shadow-lg rounded-lg mt-2 py-2 w-40 text-sm border">
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">Consulting</a>
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">Support</a>
+            <a href="#" class="block px-4 py-2 hover:bg-teal-50">Training</a>
+          </div>
+        </div>
+
+        <a href="#" class="hover:text-teal-600">Blog</a>
+        <a href="#" class="hover:text-teal-600">FAQs</a>
+        <a href="#" class="hover:text-teal-600">Practitioner Portal</a>
+        <a href="#" class="px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700">Download App</a>
+      </nav>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div x-show="open" class="md:hidden mt-3 bg-white border-t border-gray-200 p-4 rounded-lg shadow-md space-y-3">
+
+      <!-- About Us Dropdown -->
+      <div>
+        <button @click="about = !about" class="w-full flex justify-between items-center text-gray-700 font-medium">
+          About Us
+          <svg :class="{'rotate-180': about}" class="w-5 h-5 transform transition-transform"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div x-show="about" x-transition class="mt-2 pl-4 space-y-2 text-sm text-gray-600">
+          <a href="#" class="block hover:text-teal-600">Our Story</a>
+          <a href="#" class="block hover:text-teal-600">Our Team</a>
+          <a href="#" class="block hover:text-teal-600">Careers</a>
+        </div>
+      </div>
+
+      <!-- Products Dropdown -->
+      <div>
+        <button @click="products = !products" class="w-full flex justify-between items-center text-gray-700 font-medium">
+          Products
+          <svg :class="{'rotate-180': products}" class="w-5 h-5 transform transition-transform"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div x-show="products" x-transition class="mt-2 pl-4 space-y-2 text-sm text-gray-600">
+          <a href="#" class="block hover:text-teal-600">App</a>
+          <a href="#" class="block hover:text-teal-600">Plans</a>
+          <a href="#" class="block hover:text-teal-600">API</a>
+        </div>
+      </div>
+
+      <!-- Services Dropdown -->
+      <div>
+        <button @click="services = !services" class="w-full flex justify-between items-center text-gray-700 font-medium">
+          Services
+          <svg :class="{'rotate-180': services}" class="w-5 h-5 transform transition-transform"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div x-show="services" x-transition class="mt-2 pl-4 space-y-2 text-sm text-gray-600">
+          <a href="#" class="block hover:text-teal-600">Consulting</a>
+          <a href="#" class="block hover:text-teal-600">Support</a>
+          <a href="#" class="block hover:text-teal-600">Training</a>
+        </div>
+      </div>
+
+      <a href="#" class="block text-gray-700 hover:text-teal-600">Blog</a>
+      <a href="#" class="block text-gray-700 hover:text-teal-600">FAQs</a>
+      <a href="#" class="block text-gray-700 hover:text-teal-600">Practitioner Portal</a>
+      <a href="#" class="block bg-teal-600 text-white px-4 py-2 rounded-lg text-center hover:bg-teal-700">
+        Download App
+      </a>
+    </div>
+  </div>
+</header>
+
+  <!-- Hero Slider -->
+  <section class="relative overflow-hidden" x-data="slider" x-init="init">
+    <div class="relative h-[90vh] mt-16">
+
+      <!-- Slide 1 -->
+      <div x-show="active===0" x-transition:enter="transition ease-out duration-700"
+           x-transition:enter-start="opacity-0 scale-95"
+           x-transition:enter-end="opacity-100 scale-100"
+           class="absolute inset-0 flex items-center justify-center bg-cover bg-center"
+           style="background-image:url('/src/pic.webp')">
+        <div class="bg-black/40 w-full h-full absolute inset-0"></div>
+        <div class="relative z-10 max-w-3xl text-center px-6">
+          <h1 class="text-3xl sm:text-5xl font-bold text-white">
+            Take Your Medical Practice Online With Doktorzz
+          </h1>
+          <p class="mt-4 text-lg text-black">
+            Set up your virtual clinic in minutes and provide virtual consultation.
+          </p>
+          <div class="mt-6">
+            <a href="#" class="px-6 py-3 bg-teal-500 text-white rounded-lg hover:bg-teal-600">
+              Sign Up As A Practitioner
+            </a> <br> <br>
+            <a href="#">Are you an existing User?</a>
+            <a href="#" class="ml-4 text-white underline">Login</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div x-show="active===1" x-transition:enter="transition ease-out duration-700"
+           x-transition:enter-start="opacity-0 scale-95"
+           x-transition:enter-end="opacity-100 scale-100"
+           class="absolute inset-0 flex items-center justify-center bg-cover bg-center"
+           style="background-image:url('/src/woman-holds-modern-mobile-phone-surfs-net-checks-newsfeed-social-networks-wears-headband-white-shirt-isolated-beige_273609-54302.jpg')">
+        <div class="bg-black/40 w-full h-full absolute inset-0"></div>
+        <div class="relative z-10 max-w-3xl text-center px-6">
+          <h1 class="text-3xl sm:text-5xl font-bold text-white">
+            Put World-Class Healthcare In Your Hands
+          </h1>
+          <p class="mt-4 text-lg text-gray-200">
+            Support your health with virtual consultations from local & international providers.
+          </p>
+          <div class="mt-6 flex justify-center space-x-4">
+            <a href="#"><img src="/src/11.png" alt="Google Play" class="h-12"></a>
+            <a href="#"><img src="/src/2.png" alt="App Store" class="h-12"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button @click="prev" 
+            class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white p-2 rounded-full shadow">
+      ‹
+    </button>
+    <button @click="next" 
+            class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white p-2 rounded-full shadow">
+      ›
+    </button>
+  </section>
+
+<!-- About Doktorzz Section -->
+<section class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Illustration -->
+    <div class="flex justify-center">
+      <img src="/src/telemedicine-1.png" 
+           alt="Doctor on Phone Illustration" 
+           class="w-72 md:w-96 drop-shadow-lg">
+    </div>
+
+    <!-- Text Content -->
+    <div>
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-6">Connecting You to Quality Healthcare</h2>
+
+      <p class="text-gray-700 leading-relaxed mb-6">
+        <strong>Doktorzz</strong> connects you to a network of multi-specialty local and international healthcare providers 
+        (doctors, nurses, optometrists, psychologists, and health coaches) who provide virtual medical consultations, 
+        expert medical advice, and post-consultation services (referrals, prescriptions, lab imaging test requests, 
+        and certificates) — all from the comfort of your phone.
+      </p>
+
+      <p class="text-gray-700 leading-relaxed mb-6">
+        With the Doktorzz app, you can select from a range of multi-specialty healthcare providers who offer 
+        flexible and affordable pricing. Getting the support you require for your health is as simple as 
+        searching for a doctor, booking a session, and paying seamlessly.
+      </p>
+
+      <a href="#" class="text-teal-600 font-semibold hover:underline">Read More</a>
+    </div>
+  </div>
+</section>
+
+  
+  <!-- See How It Works Section -->
+<section class="relative py-20 bg-cover bg-center overflow-hidden"
+         style="background-image: url('/src/logo-green.png');background-repeat: repeat; background-size: 250px auto;"
+>
+
+  <div class="absolute inset-0 bg-teal-700/85"></div> <!-- overlay -->
+
+  <div class="relative max-w-5x1 mx-auto text-center
+   text-black px-6" 
+       x-data="{ showVideo:false }">
+
+    <!-- Title -->
+    <h2 class="text-3xl sm:text-4xl font-bold mb-10 ">
+      See How It Works</h2>
+
+      <!-- Video Wrapper -->
+    <div class="relative mx-auto w-full max-w-3xl aspect-video rounded-2xl overflow-hidden shadow-2xl">
+
+    <!-- Video Placeholder -->
+    <template x-if="!showVideo">
+      <div class="relative w-full h-full">
+        <!-- Thumbnail Image -->
+        <img src="/src/logo-green(1).png" alt="Video Thumbnail" 
+             class=" absolute inset-0 w-full h-full object-cover">
+
+        <!-- Play Button -->
+        <button @click="showVideo=true" 
+                class="absolute inset-0 flex items-center justify-center bg-black/40 hover:bg-black/30 transition">
+          <div class="bg-white/90 hover:bg-white text-teal-700 rounded-full p-6 transition transform hover:scale-105">
+            <svg xmlns="https://youtu.be/pHbc91EaVPc/2000/svg" 
+                 class="h-12 w-12 text-teal-600" 
+                 fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+        </button>
+        </div>
+      </div>
+    </template>
+
+    <!-- Video Embed -->
+    <template x-if="showVideo">
+      <div class="relative max-w-3xl mx-auto aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/20 ">
+        <iframe class="absolute inset-0 w-full h-full rounded-2xl"
+                src="https://www.youtube.com/embed/pHbc91EaVPc?autoplay=1&modestbranding=1&rel=0"  
+                title="Doktorzz Phone App Demo" 
+                frameborder="0" 
+                allow="autoplay; encrypted-media" 
+                allowfullscreen>
+        </iframe>
+      </div>
+    </template>
+
+  </div>
+</section>
+
+<!-- App Features Section -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+    
+    <!-- Title -->
+    <h2 class="text-3xl sm:text-4xl font-bold text-teal-600 mb-16">
+      App Features
+    </h2>
+
+    <!-- Grid Layout -->
+    <div class="grid md:grid-cols-3 items-center gap-12">
+      
+      <!-- Left Column -->
+      <div class="space-y-10 text-left">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Virtual Medical Consultations</h3>
+          <p class="text-gray-600 mt-1">
+            Speak to healthcare providers in real time via video calls.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Multi Speciality</h3>
+          <p class="text-gray-600 mt-1">
+            Find specialists for your different health needs.
+          </p>
+        </div> i
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Health Education</h3>
+          <p class="text-gray-600 mt-1">
+            Explore articles and health tips from trusted medical experts.
+          </p>
+        </div>
+      </div>
+
+      <!-- Center Image (App Mockup) -->
+      <div class="flex justify-center">
+        <img src="/src/features2-1.png" 
+             alt="Doktorzz App Interface" 
+             class="w-64 md:w-64  rounded-3xl">
+      </div>
+
+      <!-- Right Column -->
+      <div class="space-y-10 text-left md:text-right">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Affordable</h3>
+          <p class="text-gray-600 mt-1">
+            Compare rates from different healthcare providers and choose the best fit.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">360 Healthcare</h3>
+          <p class="text-gray-600 mt-1">
+            Get referrals, prescriptions, and medical tests done quickly with our network of partners.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Digital Health Records</h3>
+          <p class="text-gray-600 mt-1">
+            Access your electronic health records from anywhere.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="w-full flex flex-col md:flex-row items-stretch bg-white">
+  <!-- Left side -->
+  <div class="w-full md:w-1/2 bg-teal-50 flex flex-col justify-center items-center p-10 md:p-16">
+    <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-6">
+      Your automated<br />virtual clinic
+    </h2>
+    <button class="bg-teal-500 hover:bg-teal-600 text-white font-medium px-6 py-3 rounded-full transition-all duration-300 shadow-md mb-4">
+      Sign Up
+    </button>
+    <p class="text-gray-600 text-sm md:text-base">
+      Learn more about signing up as a healthcare provider &rsaquo;&rsaquo;&rsaquo;
+    </p>
+  </div>
+
+  <!-- Right side -->
+  <div 
+    class="w-full md:w-1/2 bg-cover bg-center relative flex items-center justify-center p-10 md:p-16"
+    style="background-image: url('/src/images.jpeg');"
+  >
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <!-- Text content -->
+    <div class="relative text-white space-y-4 max-w-md">
+      <ul class="list-disc list-inside space-y-3 text-lg font-light">
+        <li>Get access to professional learning & development</li>
+        <li>Manage patient records digitally</li>
+        <li>Share your expertise & connect with peers</li>
+        <li>Expand your medical practice & reach more patients</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="w-full bg-white py-16 px-6 md:px-16">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-semibold text-gray-800 mb-10 text-center">Who We Serve</h2>
+
+    <!-- Accordion Container -->
+    <div class="space-y-3">
+
+      <!-- Item 1 -->
+      <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <button 
+          class="w-full flex justify-between items-center bg-teal-400 text-white px-6 py-4 text-lg font-medium accordion-btn"
+        >
+          <span>Individuals</span>
+          <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+         </div>
+        <p class="accordion-content bg-gray-50 text-gray-700 text-sm md:text-base px-6 py-4 border-none">
+          We are your safe space for connecting with multi-speciality healthcare providers from across the world. 
+          Here, you will find virtual medical consultations that prioritise your needs and provide active 
+          post-consultation services to help you get better.
+        </p>
+     
+
+      <!-- Item 2 -->
+      <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <button class="w-full flex justify-between items-center bg-teal-400 text-white px-6 py-4 text-lg font-medium accordion-btn">
+          <span>Healthcare providers</span>
+          <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-content bg-gray-50 text-gray-700 text-sm md:text-base px-6 py-4 hidden">
+          Access advanced digital tools to manage your patients, records, and professional growth efficiently.
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <button class="w-full flex justify-between items-center bg-teal-400 text-white px-6 py-4 text-lg font-medium accordion-btn">
+          <span>Health management organizations</span>
+          <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-content bg-gray-50 text-gray-700 text-sm md:text-base px-6 py-4 hidden">
+          Streamline communication and care coordination between patients, providers, and insurance systems.
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <button class="w-full flex justify-between items-center bg-teal-400 text-white px-6 py-4 text-lg font-medium accordion-btn">
+          <span>Government</span>
+          <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-content bg-gray-50 text-gray-700 text-sm md:text-base px-6 py-4 hidden">
+          Support public health initiatives and expand access to healthcare services through digital integration.
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <button class="w-full flex justify-between items-center bg-teal-400 text-white px-6 py-4 text-lg font-medium accordion-btn">
+          <span>Pharmacies</span>
+          <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-content bg-gray-50 text-gray-700 text-sm md:text-base px-6 py-4 hidden">
+          Connect directly with healthcare providers and patients to ensure seamless prescription fulfillment.
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <button class="w-full flex justify-between items-center bg-teal-400 text-white px-6 py-4 text-lg font-medium accordion-btn">
+          <span>Lab & Diagnostic centres</span>
+          <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="accordion-content bg-gray-50 text-gray-700 text-sm md:text-base px-6 py-4 hidden">
+          Partner with clinics and hospitals to provide efficient testing and diagnostic results online.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="w-full bg-[#0b2f27] text-white py-20 px-6 md:px-16">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+    
+    <!-- Left Content -->
+    <div class="w-full md:w-1/2 space-y-6">
+      <h2 class="text-3xl md:text-4xl font-semibold leading-tight">
+        Download The <span class="text-teal-400">Doktorzz</span> App
+      </h2>
+      <p class="text-gray-300 text-base md:text-lg leading-relaxed max-w-md">
+        Get access to virtual consultations from local & international healthcare providers 
+        to support your health.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <a href="#" class="hover:scale-105 transition-transform duration-300">
+          <img src="/src/11.png" alt="Get it on Google Play" class="h-12 w-auto">
+        </a>
+        <a href="#" class="hover:scale-105 transition-transform duration-300">
+          <img src="/src/2.png" alt="Download on the App Store" class="h-12 w-auto">
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Image -->
+    <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+      <img 
+        src="/src/download-1.png" 
+        alt="Doktorzz App Preview"
+        class="w-[320px] md:w-[400px] drop-shadow-2xl hover:scale-105 transition-transform duration-500"
+      />
+    </div>
+
+  </div>
+</section>
+
+<section 
+  class="relative bg-cover bg-center bg-no-repeat py-20"
+  style="background-image: url('/src/female-customer-service-manager-wearing-headset.jpg');"
+>
+  <!-- Overlay for better text contrast -->
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center text-white">
+    
+    <!-- Left side: Heading and text -->
+    <div class="text-center md:text-left space-y-3">
+      <h2 class="text-3xl md:text-4xl font-semibold">Contact us</h2>
+      <p class="text-gray-200 text-lg">
+        Send us a message, let’s hear from you.
+      </p>
+    </div>
+
+    <!-- Right side: Contact Form -->
+    <form class="bg-white/90 backdrop-blur-md p-8 rounded-2xl shadow-lg space-y-6 text-gray-800">
+      <div>
+        <label for="name" class="block text-sm font-medium mb-1">Name</label>
+        <input 
+          id="name" 
+          type="text" 
+          placeholder="Your Name" 
+          class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-medium mb-1">Email</label>
+        <input 
+          id="email" 
+          type="email" 
+          placeholder="Your Email" 
+          class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label for="message" class="block text-sm font-medium mb-1">Message</label>
+        <textarea 
+          id="message" 
+          rows="5" 
+          placeholder="Your Message..." 
+          class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        ></textarea>
+      </div>
+
+      <button 
+        type="submit" 
+        class="w-full bg-gray-900 text-white py-3 rounded-xl hover:bg-black transition duration-200"
+      >
+        Send Message
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-gray-900 text-gray-300 pt-16">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+
+    <!-- Column 1: Logo + Description -->
+    <div>
+      <div class="flex items-center space-x-2 mb-4">
+        <!-- Replace with your logo -->
+        <img src="/src/logo-green.png" alt="Doktorzz Logo" class="h-8">
+        <!-- <h2 class="text-teal-400 font-semibold text-xl"></h2> -->
+      </div>
+
+      <p class="text-sm mb-4">
+        Put world-class healthcare in your hands.  
+        Download the Doktorzz app today.
+      </p>
+
+      <div class="flex space-x-3 mt-4">
+        <img src="/src/11.png" alt="Google Play" class="h-10 cursor-pointer">
+        <img src="/src/2.png" alt="App Store" class="h-10 cursor-pointer">
+      </div>
+    </div>
+
+    <!-- Column 2: Menu -->
+    <div>
+      <h3 class="text-white font-semibold mb-4">Menu</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-teal-400 transition">Home</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">About</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Blog</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Contact</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Practitioner’s Portal</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Companies</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">FAQs</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Important Links -->
+    <div>
+      <h3 class="text-white font-semibold mb-4">Important Links</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-teal-400 transition">Health and Well-being</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Health Insurance</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">HMOs</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Hospitals and Clinics</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Home Care</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-teal-400 transition">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Socials + Subscribe -->
+    <div>
+      <h3 class="text-white font-semibold mb-4">Socials</h3>
+      <!-- Social Media Section -->
+<div class="flex gap-4">
+  <i class="fa-brands fa-facebook text-blue-600 hover:text-blue-800 text-2xl"></i>
+  <i class="fa-brands fa-twitter text-sky-400 hover:text-sky-600 text-2xl"></i>
+  <i class="fa-brands fa-linkedin text-blue-700 hover:text-blue-900 text-2xl"></i>
+</div>
+
+      <h3 class="text-white font-semibold mb-2">Subscribe</h3>
+      <form class="space-y-3">
+        <input 
+          type="email" 
+          placeholder="Email *" 
+          class="w-full px-4 py-2 rounded-md bg-teal-500/20 border border-teal-400 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-400"
+        />
+        <button 
+          type="submit" .gnode
+          class="w-full bg-teal-400 text-gray-900 font-semibold py-2 rounded-md hover:bg-teal-300 transition"
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Footer Bottom / Copyright -->
+  <div class="border-t border-gray-700 mt-12">
+    <p class="text-center text-sm text-gray-400 ">
+      Copyright ©2025. All Rights Reserved Copyright.
+    </p>
+    <p class="text-center text-sm text-gray-400 ">
+      Designed By SmartHub-Innovations
+    </p>
+  </div>
+</footer>
+
+
+
+
+
+<!-- Accordion Script -->
+<script>
+  const buttons = document.querySelectorAll('.accordion-btn');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('svg');
+
+      // Close all others
+      document.querySelectorAll('.accordion-content').forEach((el) => {
+        if (el !== content) el.classList.add('hidden');
+      });
+      document.querySelectorAll('.accordion-btn svg').forEach((ic) => {
+        if (ic !== icon) ic.classList.remove('rotate-180');
+      });
+
+      // Toggle current
+      content.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    });
+  });
+</script>
+
+  <!-- Alpine Slider Script -->
+  <script>
+    function slider() {
+      return {
+        active: 0,
+        slides: 2,
+        init() {
+          setInterval(() => {
+            this.next();
+          }, 6000);
+        },
+        next() {
+          this.active = (this.active + 1) % this.slides;
+        },
+        prev() {
+          this.active = (this.active - 1 + this.slides) % this.slides;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
